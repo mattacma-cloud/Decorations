@@ -115,3 +115,13 @@ Grant wiring (milestones, citations, Darius events) lives in Lore Pack 4SW, not 
 ## License / author
 
 Author: **Blacknova**. Use and redistribute with your BattleTech mod packs as you see fit; keep attribution in `mod.json` unless you fork under your own name.
+
+
+##AI Use Note
+
+My mods use AI in some way, as noted below:
++ Art: Exisiting BattleTech art is used where ever possible, as is other art I create myself. Only where those two points cannot cover a mod's needs are AI art assets used. 
++ Creative Writing:: None. I do all of my own writing, though AI is sometimes used to assemble my prewritten text elements into larger combinations for me.
++ Music and Audio: No.
++ Video: No.
++ Code: AI invloved.
