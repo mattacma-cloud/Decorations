@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using BattleTech;
 using BattleTech.UI;
@@ -90,42 +91,56 @@ namespace CompanyDecorations.Patches
 
     /// <summary>
     /// Stamp Date of Award when a decoration_* tag is added to CompanyTags (milestone path).
+    /// The original argument is named "value". Harmony binds by that name.
     /// </summary>
     [HarmonyPatch(typeof(TagSet), "Add", new Type[] { typeof(string) })]
     public static class TagSet_Add_Patch
     {
-        public static void Postfix(TagSet __instance, string tag)
+        public static void Postfix(TagSet __instance, string value)
         {
-            DecorationTagHooks.TryHandleDecorationTag(__instance, tag);
+            DecorationTagHooks.TryHandleDecorationTag(__instance, value);
         }
     }
 
+    /// <summary>
+    /// __args avoids binding to the original parameter name. PatchAll never reached
+    /// these overloads while Add failed, so those names are not confirmed.
+    /// </summary>
     [HarmonyPatch(typeof(TagSet), "AddRange", new Type[] { typeof(IEnumerable<string>) })]
     public static class TagSet_AddRange_Patch
     {
-        public static void Postfix(TagSet __instance, IEnumerable<string> tags)
+        public static void Postfix(TagSet __instance, object[] __args)
         {
-            if (tags == null)
-                return;
-            foreach (var tag in tags)
-                DecorationTagHooks.TryHandleDecorationTag(__instance, tag);
+            DecorationTagHooks.TryHandleDecorationTags(__instance, __args);
         }
     }
 
     [HarmonyPatch(typeof(TagSet), "AddRange", new Type[] { typeof(IEnumerable<string>), typeof(bool) })]
     public static class TagSet_AddRangeBool_Patch
     {
-        public static void Postfix(TagSet __instance, IEnumerable<string> tags)
+        public static void Postfix(TagSet __instance, object[] __args)
         {
-            if (tags == null)
-                return;
-            foreach (var tag in tags)
-                DecorationTagHooks.TryHandleDecorationTag(__instance, tag);
+            DecorationTagHooks.TryHandleDecorationTags(__instance, __args);
         }
     }
 
     internal static class DecorationTagHooks
     {
+        internal static void TryHandleDecorationTags(TagSet tagSet, object[] args)
+        {
+            if (args == null || args.Length == 0)
+                return;
+            var enumerable = args[0] as IEnumerable;
+            if (enumerable == null || enumerable is string)
+                return;
+            foreach (var item in enumerable)
+            {
+                var tag = item as string;
+                if (!string.IsNullOrEmpty(tag))
+                    TryHandleDecorationTag(tagSet, tag);
+            }
+        }
+
         internal static void TryHandleDecorationTag(TagSet tagSet, string tag)
         {
             if (tagSet == null || string.IsNullOrEmpty(tag))

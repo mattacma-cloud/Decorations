@@ -136,6 +136,42 @@
       "awardedBy": "Mercenaries",
       "awardEventId": "event_decoration_Mercenary_BlueStarPin",
       "sortOrder": 7
+    },
+    {
+      "id": "davion_federated_suns_star",
+      "companyTag": "decoration_Davion_FederatedSunsStar",
+      "title": "Federated Suns Star",
+      "description": "Awarded unquestioning bravery and honour while in combat",
+      "icon": "decoration_Davion_FederatedSunsStar",
+      "loreId": "LoreDecoration_Davion_FederatedSunsStar",
+      "category": "Federated Suns",
+      "awardedBy": "Federated Suns",
+      "awardEventId": "event_decoration_Davion_FederatedSunsStar",
+      "sortOrder": 3
+    },
+    {
+      "id": "davion_operation_rat_merceanry_relations",
+      "companyTag": "decoration_Davion_OperationRAT_MerceanryRelations",
+      "title": "Operation RAT Service Ribbon",
+      "description": "Awarded to units that served under Federated Suns command during Operation RAT.",
+      "icon": "decoration_Davion_OperationRAT_MerceanryRelations",
+      "loreId": "LoreDecoration_Davion_OperationRAT_MerceanryRelations",
+      "category": "Federated Suns",
+      "awardedBy": "Federated Suns",
+      "awardEventId": "event_decoration_Davion_OperationRAT_MerceanryRelations",
+      "sortOrder": 6
+    },
+    {
+      "id": "mercenary_friends_of_12vr",
+      "companyTag": "decoration_Mercenary_Friends_of_12VR",
+      "title": "Friends of the 12 Vegan Rangers",
+      "description": "Awarded to units that serve with distinction alongside the 12th Vegan Rangers.",
+      "icon": "decoration_Mercenary_Friends_of_12VR",
+      "loreId": "LoreDecoration_Mercenary_Friends_of_12VR",
+      "category": "Mercenary",
+      "awardedBy": "Mercenary",
+      "awardEventId": "event_decoration_Mercenary_Friends_of_12VR",
+      "sortOrder": 9
     }
   ]
 }

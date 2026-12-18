@@ -56,16 +56,47 @@ namespace CompanyDecorations
                 Log.LogException(ex);
             }
 
+            ApplyHarmonyPatches();
+        }
+
+        static void ApplyHarmonyPatches()
+        {
+            var harmony = new Harmony(HarmonyId);
+            var failed = 0;
+            Type[] types;
             try
             {
-                Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), HarmonyId);
-                LogInfo("Harmony patches applied.");
+                types = Assembly.GetExecutingAssembly().GetTypes();
             }
-            catch (Exception ex)
+            catch (ReflectionTypeLoadException ex)
             {
-                Log.LogError("Harmony patch failed.");
-                Log.LogException(ex);
+                types = ex.Types;
             }
+
+            if (types == null)
+                return;
+
+            for (var i = 0; i < types.Length; i++)
+            {
+                var type = types[i];
+                if (type == null || !type.IsDefined(typeof(HarmonyPatch), false))
+                    continue;
+                try
+                {
+                    harmony.PatchAll(type);
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    Log.LogError("Harmony patch failed for " + type.FullName);
+                    Log.LogException(ex);
+                }
+            }
+
+            if (failed == 0)
+                LogInfo("Harmony patches applied.");
+            else
+                Log.LogError("Harmony patches applied with " + failed + " failure(s).");
         }
 
         internal static void LogInfo(string message)

@@ -1,5 +1,13 @@
 # CompanyDecorations — changelog
 
+## 1.0.2 — 2026-11-08
+
+### Fixed
+- Harmony failed to patch `TagSet.Add` because the postfix argument was named `tag`. The game method argument is `value`, and Harmony binds by name. `PatchAll` then stopped, so the `AddRange` date-stamp hooks never installed.
+- `Add` now takes `value`. `AddRange` reads the tag list from `__args`, so a parameter-name mismatch cannot fail the patch.
+- Each patch class is applied on its own. One failure no longer skips the remaining hooks.
+- `assets/icons/README.txt` was registered as a Sprite and a Texture2D named `README`. The note now lives at `assets/ICON-NOTES.txt`, outside the manifest folder.
+
 ## 1.0.1 — 2026-09-28
 
 ### Fixed
